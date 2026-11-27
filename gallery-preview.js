@@ -11,7 +11,9 @@ const galleryImages = galleryButtons.map((button) =>
   button.querySelector('img')
 );
 const previewSources = galleryImages.map((image) =>
-  image.dataset.preview ? new URL(image.dataset.preview, document.baseURI).href : null
+  image.dataset.preview
+    ? new URL(image.dataset.preview, document.baseURI).href
+    : null
 );
 
 let activeGalleryIndex = 0;

@@ -231,7 +231,7 @@ a:focus-visible {
 
 .cover__session {
   margin: 0.8rem 0 0;
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -676,9 +676,20 @@ a:focus-visible {
 
 .interlude {
   position: relative;
-  height: clamp(20rem, 48vw, 38rem);
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 4;
+  max-height: 38rem;
   overflow: hidden;
   background: var(--green-dark);
+}
+
+.interlude::before {
+  position: absolute;
+  inset: -4rem;
+  background: url('images/GALLERY/kolase.webp') center / cover no-repeat;
+  filter: blur(32px) brightness(0.7) saturate(1.15);
+  content: '';
 }
 
 .interlude::after {
@@ -689,10 +700,12 @@ a:focus-visible {
 }
 
 .interlude img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 55%;
+  object-fit: contain;
+  object-position: center;
 }
 
 .interlude__caption {
@@ -1467,7 +1480,7 @@ a:focus-visible {
   }
 
   .interlude {
-    height: 25rem;
+    max-height: none;
   }
 
   .gallery {
