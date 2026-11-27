@@ -10,11 +10,15 @@ const galleryNext = document.querySelector('[data-gallery-next]');
 const galleryImages = galleryButtons.map((button) =>
   button.querySelector('img')
 );
+const previewSources = galleryImages.map((image) =>
+  image.dataset.preview ? new URL(image.dataset.preview, document.baseURI).href : null
+);
 
 let activeGalleryIndex = 0;
 let scrollFrame = 0;
 
-function getPreviewSource(source) {
+function getPreviewSource(source, index) {
+  if (previewSources[index]) return previewSources[index];
   const previewUrl = new URL(source, document.baseURI);
   if (previewUrl.hostname === 'images.unsplash.com') {
     previewUrl.searchParams.set('w', '1800');
@@ -29,9 +33,10 @@ function renderGallerySlides() {
     const previewImage = document.createElement('img');
 
     slide.className = 'gallery-preview__slide';
-    previewImage.src = getPreviewSource(image.currentSrc || image.src);
+    previewImage.src = getPreviewSource(image.currentSrc || image.src, index);
     previewImage.alt = image.alt;
     previewImage.loading = index === activeGalleryIndex ? 'eager' : 'lazy';
+    previewImage.decoding = 'async';
     slide.append(previewImage);
     return slide;
   });
