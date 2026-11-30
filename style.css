@@ -36,6 +36,18 @@ img {
   max-width: 100%;
 }
 
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+  vertical-align: -0.14em;
+}
+
 a {
   color: inherit;
 }
@@ -253,7 +265,7 @@ a:focus-visible {
   display: inline-flex;
   min-height: 3rem;
   align-items: center;
-  gap: 1rem;
+  gap: 0.6rem;
   padding: 0 1.25rem;
   border: 1px solid rgb(255 253 247 / 70%);
   color: #fffdf7;
@@ -269,12 +281,14 @@ a:focus-visible {
   color: var(--green-dark);
 }
 
-.open-link__arrow {
-  width: 0.48rem;
-  height: 0.48rem;
-  transform: rotate(45deg) translateY(-2px);
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
+.open-link .icon {
+  width: 0.62rem;
+  height: 0.62rem;
+  transition: transform 180ms ease;
+}
+
+.open-link:hover .icon {
+  transform: translateY(2px);
 }
 
 .cover__index {
@@ -657,7 +671,10 @@ a:focus-visible {
 }
 
 .text-link {
-  display: table;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.32rem;
   margin: 2rem auto 0;
   padding-bottom: 0.3rem;
   border-bottom: 1px solid var(--coral);
@@ -666,7 +683,7 @@ a:focus-visible {
   text-decoration: none;
 }
 
-.text-link span {
+.text-link .icon {
   color: var(--coral);
 }
 
@@ -832,9 +849,10 @@ a:focus-visible {
   cursor: pointer;
 }
 
-.gallery-preview__close span {
-  font-size: 1.65rem;
-  line-height: 1;
+.gallery-preview__close .icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke-width: 2;
 }
 
 .gallery-preview__stage {
@@ -884,10 +902,10 @@ a:focus-visible {
   transform: translateY(-50%);
 }
 
-.gallery-preview__nav span {
-  margin-top: -0.15rem;
-  font-size: 2rem;
-  line-height: 1;
+.gallery-preview__nav .icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  stroke-width: 2;
 }
 
 .gallery-preview__nav--previous {
@@ -962,7 +980,9 @@ a:focus-visible {
   background: var(--green-dark);
 }
 
-.rsvp__button span {
+.rsvp__button .icon {
+  width: 0.9em;
+  height: 0.9em;
   color: #e7b9a4;
 }
 
@@ -1287,11 +1307,20 @@ a:focus-visible {
 }
 
 .footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   margin-top: 1.3rem;
   color: #fffdf7;
   font-size: 0.72rem;
   text-decoration-color: #e7b9a4;
   text-underline-offset: 0.3rem;
+}
+
+.footer__top .icon {
+  width: 0.95em;
+  height: 0.95em;
+  color: #e7b9a4;
 }
 
 @keyframes cover-arrive {
