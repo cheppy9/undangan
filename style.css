@@ -25,6 +25,19 @@ html {
   scroll-padding-top: 1.5rem;
 }
 
+/* Cover gate: halaman tidak bisa di-scroll sampai tamu menekan
+   "Buka Undangan". Class dipasang langsung di <html> agar terkunci sejak
+   paint pertama (tanpa flash), lalu dilepas oleh cover-lock.js. */
+html.is-cover-locked,
+html.is-cover-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.is-cover-locked {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   background: var(--paper);

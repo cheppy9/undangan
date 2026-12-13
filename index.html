@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="is-cover-locked">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,6 +16,16 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <noscript>
+      <style>
+        /* Tanpa JavaScript tamu tidak akan pernah bisa membuka undangan,
+           jadi jangan pernah mengunci scroll. */
+        html.is-cover-locked,
+        html.is-cover-locked body {
+          overflow: auto !important;
+        }
+      </style>
+    </noscript>
   </head>
 
   <body>
@@ -713,5 +723,6 @@
     <script src="gallery-preview.js" defer></script>
     <script src="story-reveal.js" defer></script>
     <script src="music-player.js" defer></script>
+    <script src="cover-lock.js" defer></script>
   </body>
 </html>
